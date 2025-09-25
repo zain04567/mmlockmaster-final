@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Shop - MM Lockmaster</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="author" content="MM Lockmaster" />
+    <meta
+      name="keywords"
+      content="Lockmaster shop, locksmith products, keys, locks"
+    />
+    <meta
+      name="description"
+      content="Professional locksmith products and services - MM Lockmaster Shop"
+    />
+    <link rel="icon" href="favicon.png" type="image/x-icon" />
+
+    <!--Bootstrap -->
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/vendor.css" />
+    <link rel="stylesheet" type="text/css" href="style.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Login Modal -->
+    <div
+      class="modal fade"
+      id="loginModal"
+      tabindex="-1"
+      aria-labelledby="loginModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="loginModalLabel">Login to Shop</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="loginForm">
+              <div class="mb-3">
+                <label for="loginEmail" class="form-label">Email *</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="loginEmail"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="loginPassword" class="form-label">Password *</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="loginPassword"
+                  required
+                />
+              </div>
+              <div class="mb-3 form-check">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  id="rememberMe"
+                />
+                <label class="form-check-label" for="rememberMe"
+                  >Remember me</label
+                >
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+            <div class="text-center mt-3">
+              <p class="mb-0">
+                Don't have an account?
+                <a href="#" onclick="showRegister()">Register here</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div
+      class="modal fade"
+      id="registerModal"
+      tabindex="-1"
+      aria-labelledby="registerModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="registerModalLabel">Create Account</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="registerForm">
+              <div class="mb-3">
+                <label for="regName" class="form-label">Full Name *</label>
+                <input type="text" class="form-control" id="regName" required />
+              </div>
+              <div class="mb-3">
+                <label for="regEmail" class="form-label">Email *</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="regEmail"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="regPhone" class="form-label">Phone Number *</label>
+                <input type="tel" class="form-control" id="regPhone" required />
+              </div>
+              <div class="mb-3">
+                <label for="regPassword" class="form-label">Password *</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="regPassword"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="regConfirmPassword" class="form-label"
+                  >Confirm Password *</label
+                >
+                <input
+                  type="password"
+                  class="form-control"
+                  id="regConfirmPassword"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-primary w-100">
+                Register
+              </button>
+            </form>
+            <div class="text-center mt-3">
+              <p class="mb-0">
+                Already have an account?
+                <a href="#" onclick="showLogin()">Login here</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+      <nav class="header-top">
+        <div class="container">
+          <div class="d-flex justify-content-between align-items-center py-3">
+            <a class="navbar-brand" href="index.html">
+              <img
+                src="images/main-logo.png"
+                class="logo img-fluid"
+                alt="MM Lockmaster Logo"
+              />
+            </a>
+            <ul
+              class="info d-flex flex-wrap justify-content-end align-items-center list-unstyled m-0"
+            >
+              <li
+                class="phone text-black fw-medium text-capitalize d-flex align-items-center ms-4"
+              >
+                <svg class="text-primary me-1" width="20" height="20">
+                  <use xlink:href="#phone"></use>
+                </svg>
+                call: 0320 687 6027
+              </li>
+              <li
+                class="time text-black fw-medium text-capitalize d-flex align-items-center ms-4"
+              >
+                <svg class="text-primary me-1" width="20" height="20">
+                  <use xlink:href="#clock"></use>
+                </svg>
+                24/7 Emergency
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      <hr class="m-0" />
+      <nav id="primary-header" class="navbar navbar-expand-lg py-3">
+        <div class="container justify-content-end">
+          <button
+            class="navbar-toggler d-flex d-lg-none justify-content-end border-0 shadow-none p-0"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#bdNavbar"
+            aria-controls="bdNavbar"
+            aria-expanded="false"
+          >
+            <svg class="navbar-icon" width="60" height="60">
+              <use xlink:href="#navbar-icon"></use>
+            </svg>
+          </button>
+          <div
+            class="header-bottom offcanvas offcanvas-end"
+            id="bdNavbar"
+            aria-labelledby="bdNavbarOffcanvasLabel"
+          >
+            <div class="offcanvas-header px-4 mt-3 mb-1">
+              <button
+                type="button"
+                class="btn-close btn-close-black shadow-none"
+                data-bs-dismiss="offcanvas"
+                aria-label="Close"
+                data-bs-target="#bdNavbar"
+              ></button>
+            </div>
+            <div
+              class="offcanvas-body align-items-center justify-content-center"
+            >
+              <ul class="navbar-nav mb-2 mb-lg-0">
+                <li class="nav-item px-3 py-1 py-lg-0">
+                  <a class="nav-link p-0" href="index.html">Home</a>
+                </li>
+                <li class="nav-item px-3 py-1 py-lg-0">
+                  <a class="nav-link p-0 active" href="shop.html">Shop</a>
+                </li>
+                <li class="nav-item px-3 py-1 py-lg-0">
+                  <a class="nav-link p-0" href="admin.html">Admin</a>
+                </li>
+                <li class="nav-item px-3 py-1 py-lg-0">
+                  <a
+                    class="nav-link p-0"
+                    href="https://api.whatsapp.com/send?phone=+923206876027&text=Hello!%20I%20would%20like%20to%20book%20an%20appointment."
+                    target="_blank"
+                    >Contact</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Shop Section -->
+      <section id="shop" class="padding-small">
+        <div class="container">
+          <div class="text-center mb-5">
+            <h6><span class="text-primary">|</span>Our Shop</h6>
+            <h3 class="display-6 fw-semibold mb-4">
+              Professional Locksmith Products & Services
+            </h3>
+            <p class="text-muted">
+              High-quality locks, keys, and security solutions for all your
+              needs
+            </p>
+
+            <!-- User Info Display -->
+            <div id="userInfo" class="alert alert-success d-none">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <strong>Welcome, <span id="userName"></span>!</strong>
+                  <span class="text-muted ms-2"
+                    >(<span id="userEmail"></span>)</span
+                  >
+                </div>
+                <div>
+                  <button
+                    class="btn btn-sm btn-outline-primary me-2"
+                    onclick="showProfile()"
+                  >
+                    Profile
+                  </button>
+                  <button
+                    class="btn btn-sm btn-outline-danger"
+                    onclick="logout()"
+                  >
+                    Logout
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Guest User Info -->
+            <div id="guestInfo" class="alert alert-info">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <strong>Welcome to our shop!</strong>
+                  <span class="text-muted ms-2">Browse our products below</span>
+                </div>
+                <div>
+                  <button
+                    class="btn btn-sm btn-primary me-2"
+                    onclick="showLogin()"
+                  >
+                    Login
+                  </button>
+                  <button
+                    class="btn btn-sm btn-outline-primary"
+                    onclick="showRegister()"
+                  >
+                    Register
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shop Content (visible to all users) -->
+          <div id="shopContent">
+            <!-- Shop Controls -->
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                  <input
+                    type="text"
+                    id="productSearch"
+                    class="form-control me-2"
+                    placeholder="Search products..."
+                  />
+                  <button
+                    class="btn btn-outline-primary"
+                    onclick="searchProducts()"
+                  >
+                    <svg width="16" height="16">
+                      <use xlink:href="#search"></use>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="col-md-6 text-end">
+                <div class="d-flex align-items-center justify-content-end">
+                  <span class="me-3"
+                    >Cart: <span id="cartCount">0</span> items</span
+                  >
+                  <button class="btn btn-primary" onclick="handleCartClick()">
+                    <svg width="16" height="16" class="me-1">
+                      <use xlink:href="#tag-price"></use>
+                    </svg>
+                    View Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Categories -->
+            <div class="row mb-4">
+              <div class="col-12">
+                <div class="d-flex flex-wrap gap-2">
+                  <button
+                    class="btn btn-outline-primary category-btn active"
+                    data-category="all"
+                  >
+                    All Products
+                  </button>
+                  <button
+                    class="btn btn-outline-primary category-btn"
+                    data-category="keys"
+                  >
+                    Keys & Key Programming
+                  </button>
+                  <button
+                    class="btn btn-outline-primary category-btn"
+                    data-category="locks"
+                  >
+                    Locks & Security
+                  </button>
+                  <button
+                    class="btn btn-outline-primary category-btn"
+                    data-category="tools"
+                  >
+                    Tools & Equipment
+                  </button>
+                  <button
+                    class="btn btn-outline-primary category-btn"
+                    data-category="services"
+                  >
+                    Services
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="row" id="productsGrid">
+              <!-- Products will be dynamically loaded here -->
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-4">
+              <button
+                class="btn btn-outline-primary"
+                onclick="loadMoreProducts()"
+              >
+                Load More Products
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shopping Cart Modal -->
+    <div
+      class="modal fade"
+      id="cartModal"
+      tabindex="-1"
+      aria-labelledby="cartModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="cartModalLabel">
+              <svg width="20" height="20" class="me-2">
+                <use xlink:href="#tag-price"></use>
+              </svg>
+              Shopping Cart
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div id="cartItems">
+              <!-- Cart items will be loaded here -->
+            </div>
+            <div class="text-end mt-3">
+              <h5>Total: <span id="cartTotal">Rs. 0</span></h5>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Continue Shopping
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="proceedToCheckout()"
+            >
+              Proceed to Checkout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div
+      class="modal fade"
+      id="checkoutModal"
+      tabindex="-1"
+      aria-labelledby="checkoutModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="checkoutModalLabel">Checkout</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="checkoutForm">
+              <div class="row">
+                <div class="col-md-6">
+                  <h6>Customer Information</h6>
+                  <div class="mb-3">
+                    <label for="customerName" class="form-label"
+                      >Full Name *</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="customerName"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label for="customerPhone" class="form-label"
+                      >Phone Number *</label
+                    >
+                    <input
+                      type="tel"
+                      class="form-control"
+                      id="customerPhone"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label for="customerEmail" class="form-label">Email</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="customerEmail"
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label for="customerAddress" class="form-label"
+                      >Delivery Address *</label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="customerAddress"
+                      rows="3"
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <h6>Payment Information</h6>
+                  <div class="alert alert-info">
+                    <h6>Payment Methods Available:</h6>
+                    <ul class="mb-0">
+                      <li><strong>JazzCash:</strong> 0320 687 6027</li>
+                      <li><strong>EasyPaisa:</strong> 0320 687 6027</li>
+                      <li>
+                        <strong>Bank Transfer:</strong> Ask for account details
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="mb-3">
+                    <label for="paymentMethod" class="form-label"
+                      >Payment Method *</label
+                    >
+                    <select class="form-control" id="paymentMethod" required>
+                      <option value="">Select Payment Method</option>
+                      <option value="jazzcash">JazzCash</option>
+                      <option value="easypaisa">EasyPaisa</option>
+                      <option value="bank">Bank Transfer</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label for="paymentProof" class="form-label"
+                      >Upload Payment Proof *</label
+                    >
+                    <input
+                      type="file"
+                      class="form-control"
+                      id="paymentProof"
+                      accept="image/*"
+                      required
+                    />
+                    <small class="text-muted"
+                      >Upload screenshot of your payment transaction</small
+                    >
+                  </div>
+                  <div class="mb-3">
+                    <label for="orderNotes" class="form-label"
+                      >Order Notes</label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="orderNotes"
+                      rows="3"
+                      placeholder="Any special instructions or requirements..."
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="placeOrder()"
+            >
+              Place Order
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div
+      class="modal fade"
+      id="profileModal"
+      tabindex="-1"
+      aria-labelledby="profileModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="profileModalLabel">User Profile</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="profileForm">
+              <div class="mb-3">
+                <label for="profileName" class="form-label">Full Name *</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="profileName"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="profileEmail" class="form-label">Email *</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="profileEmail"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="profilePhone" class="form-label"
+                  >Phone Number *</label
+                >
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="profilePhone"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Saved Addresses</label>
+                <div id="savedAddresses">
+                  <!-- Saved addresses will be loaded here -->
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-primary"
+                  onclick="addNewAddress()"
+                >
+                  Add New Address
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="saveProfile()"
+            >
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+     <!-- Scripts -->
+     <script src="js/jquery-1.11.0.min.js"></script>
+     <script type="text/javascript" src="js/bootstrap.bundle.min.js"></script>
+     <script type="text/javascript" src="js/plugins.js"></script>
+     <script type="text/javascript" src="js/script.js"></script>
+     
+     <!-- Backend Integration -->
+     <script src="backend/integration.js"></script>
+
+    <!-- Shop JavaScript -->
+    <script>
+      // Authentication system
+      let currentUser = JSON.parse(localStorage.getItem("currentUser")) || null;
+      let users = JSON.parse(localStorage.getItem("shopUsers")) || [];
+
+      // Sample products data
+      const sampleProducts = [
+        {
+          id: 1,
+          name: "Car Key Programming Service",
+          price: 2500,
+          category: "keys",
+          description:
+            "Professional car key programming for all makes and models",
+          image: "images/services1.jpg",
+          stock: 10,
+        },
+        {
+          id: 2,
+          name: "High-Security Door Lock",
+          price: 4500,
+          category: "locks",
+          description: "Premium security lock with anti-pick technology",
+          image: "images/services2.jpg",
+          stock: 5,
+        },
+        {
+          id: 3,
+          name: "Emergency Lockout Service",
+          price: 1500,
+          category: "services",
+          description: "24/7 emergency lockout assistance",
+          image: "images/services3.jpg",
+          stock: 999,
+        },
+        {
+          id: 4,
+          name: "Key Duplication Service",
+          price: 800,
+          category: "keys",
+          description: "Precise key cutting and duplication",
+          image: "images/services4.jpg",
+          stock: 20,
+        },
+      ];
+
+      // Shop functionality variables
+      let cart = JSON.parse(localStorage.getItem("shopCart")) || [];
+      let products = [];
+      let orders = JSON.parse(localStorage.getItem("shopOrders")) || [];
+      let currentCategory = "all";
+      let currentPage = 1;
+      const productsPerPage = 8;
+
+      // Initialize shop
+      document.addEventListener("DOMContentLoaded", function () {
+        checkAuthStatus();
+        initializeShop();
+      });
+
+      function checkAuthStatus() {
+        if (currentUser) {
+          document.getElementById("userInfo").classList.remove("d-none");
+          document.getElementById("guestInfo").classList.add("d-none");
+          document.getElementById("userName").textContent = currentUser.name;
+          document.getElementById("userEmail").textContent = currentUser.email;
+        } else {
+          document.getElementById("userInfo").classList.add("d-none");
+          document.getElementById("guestInfo").classList.remove("d-none");
+        }
+      }
+
+      function showLogin() {
+        new bootstrap.Modal(document.getElementById("loginModal")).show();
+      }
+
+      function showRegister() {
+        new bootstrap.Modal(document.getElementById("registerModal")).show();
+      }
+
+      function logout() {
+        currentUser = null;
+        localStorage.removeItem("currentUser");
+        checkAuthStatus();
+      }
+
+      // Login form handler
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const email = document.getElementById("loginEmail").value;
+          const password = document.getElementById("loginPassword").value;
+
+          const user = users.find(
+            (u) => u.email === email && u.password === password
+          );
+          if (user) {
+            currentUser = user;
+            localStorage.setItem("currentUser", JSON.stringify(currentUser));
+            checkAuthStatus();
+            initializeShop();
+            bootstrap.Modal.getInstance(
+              document.getElementById("loginModal")
+            ).hide();
+            showNotification("Login successful!", "success");
+          } else {
+            showNotification("Invalid email or password!", "error");
+          }
+        });
+
+      // Register form handler
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("regName").value;
+          const email = document.getElementById("regEmail").value;
+          const phone = document.getElementById("regPhone").value;
+          const password = document.getElementById("regPassword").value;
+          const confirmPassword =
+            document.getElementById("regConfirmPassword").value;
+
+          if (password !== confirmPassword) {
+            showNotification("Passwords do not match!", "error");
+            return;
+          }
+
+          if (users.find((u) => u.email === email)) {
+            showNotification("Email already exists!", "error");
+            return;
+          }
+
+          const newUser = {
+            id: Date.now(),
+            name: name,
+            email: email,
+            phone: phone,
+            password: password,
+            addresses: [],
+            createdAt: new Date().toISOString(),
+          };
+
+          users.push(newUser);
+          localStorage.setItem("shopUsers", JSON.stringify(users));
+
+          currentUser = newUser;
+          localStorage.setItem("currentUser", JSON.stringify(currentUser));
+          checkAuthStatus();
+          initializeShop();
+          bootstrap.Modal.getInstance(
+            document.getElementById("registerModal")
+          ).hide();
+          showNotification("Registration successful!", "success");
+        });
+
+      function initializeShop() {
+        products = [...sampleProducts];
+        loadProducts();
+        updateCartCount();
+        setupEventListeners();
+      }
+
+      function setupEventListeners() {
+        // Category buttons
+        document.querySelectorAll(".category-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            document
+              .querySelectorAll(".category-btn")
+              .forEach((b) => b.classList.remove("active"));
+            this.classList.add("active");
+            currentCategory = this.dataset.category;
+            currentPage = 1;
+            loadProducts();
+          });
+        });
+
+        // Search functionality
+        document
+          .getElementById("productSearch")
+          .addEventListener("input", function () {
+            searchProducts();
+          });
+      }
+
+      function loadProducts() {
+        const grid = document.getElementById("productsGrid");
+        let filteredProducts = products;
+
+        if (currentCategory !== "all") {
+          filteredProducts = products.filter(
+            (p) => p.category === currentCategory
+          );
+        }
+
+        const startIndex = (currentPage - 1) * productsPerPage;
+        const endIndex = startIndex + productsPerPage;
+        const pageProducts = filteredProducts.slice(startIndex, endIndex);
+
+        if (currentPage === 1) {
+          grid.innerHTML = "";
+        }
+
+        pageProducts.forEach((product) => {
+          const productCard = createProductCard(product);
+          grid.appendChild(productCard);
+        });
+
+        // Show/hide load more button
+        const loadMoreBtn = document.querySelector(
+          'button[onclick="loadMoreProducts()"]'
+        );
+        if (endIndex >= filteredProducts.length) {
+          loadMoreBtn.style.display = "none";
+        } else {
+          loadMoreBtn.style.display = "inline-block";
+        }
+      }
+
+      function createProductCard(product) {
+        const col = document.createElement("div");
+        col.className = "col-lg-3 col-md-6 mb-4";
+
+        col.innerHTML = `
+           <div class="card h-100 border-0 shadow-sm">
+             <div class="position-relative">
+               <img src="${product.image}" class="card-img-top" alt="${
+          product.name
+        }" style="height: 200px; object-fit: cover;" loading="lazy">
+               <div class="position-absolute top-0 end-0 m-2">
+                 <span class="badge bg-primary">${product.category}</span>
+               </div>
+             </div>
+             <div class="card-body d-flex flex-column">
+               <h6 class="card-title">${product.name}</h6>
+               <p class="card-text text-muted small flex-grow-1">${
+                 product.description
+               }</p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <h5 class="text-primary mb-0">Rs. ${product.price.toLocaleString()}</h5>
+                 <button class="btn btn-primary btn-sm" onclick="addToCart(${
+                   product.id
+                 })">
+                   <svg width="16" height="16" class="me-1">
+                     <use xlink:href="#plus"></use>
+                   </svg>
+                   Add to Cart
+                 </button>
+               </div>
+             </div>
+           </div>
+         `;
+
+        return col;
+      }
+
+      function addToCart(productId) {
+        if (!currentUser) {
+          showNotification("Please login to add items to cart!", "warning");
+          showLogin();
+          return;
+        }
+
+        const product = products.find((p) => p.id === productId);
+        if (!product) return;
+
+        const existingItem = cart.find((item) => item.id === productId);
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({
+            ...product,
+            quantity: 1,
+          });
+        }
+
+        updateCartCount();
+        saveCart();
+        showNotification("Product added to cart!", "success");
+      }
+
+      function handleCartClick() {
+        if (!currentUser) {
+          showNotification("Please login to view your cart!", "warning");
+          showLogin();
+          return;
+        }
+        toggleCart();
+      }
+
+      function toggleCart() {
+        loadCartItems();
+        new bootstrap.Modal(document.getElementById("cartModal")).show();
+      }
+
+      function loadCartItems() {
+        const cartItems = document.getElementById("cartItems");
+        const cartTotal = document.getElementById("cartTotal");
+
+        if (cart.length === 0) {
+          cartItems.innerHTML =
+            '<p class="text-center text-muted">Your cart is empty</p>';
+          cartTotal.textContent = "Rs. 0";
+          return;
+        }
+
+        let total = 0;
+        cartItems.innerHTML = cart
+          .map((item) => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+
+            return `
+               <div class="d-flex align-items-center border-bottom py-3">
+                 <img src="${item.image}" alt="${
+              item.name
+            }" class="me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                 <div class="flex-grow-1">
+                   <h6 class="mb-1">${item.name}</h6>
+                   <p class="text-muted small mb-0">Rs. ${item.price.toLocaleString()} each</p>
+                 </div>
+                 <div class="d-flex align-items-center">
+                   <button class="btn btn-sm btn-outline-secondary" onclick="updateCartQuantity(${
+                     item.id
+                   }, ${item.quantity - 1})">-</button>
+                   <span class="mx-2">${item.quantity}</span>
+                   <button class="btn btn-sm btn-outline-secondary" onclick="updateCartQuantity(${
+                     item.id
+                   }, ${item.quantity + 1})">+</button>
+                   <span class="ms-3 fw-bold">Rs. ${itemTotal.toLocaleString()}</span>
+                   <button class="btn btn-sm btn-outline-danger ms-2" onclick="removeFromCart(${
+                     item.id
+                   })">
+                     <svg width="16" height="16">
+                       <use xlink:href="#minus"></use>
+                     </svg>
+                   </button>
+                 </div>
+               </div>
+             `;
+          })
+          .join("");
+
+        cartTotal.textContent = `Rs. ${total.toLocaleString()}`;
+      }
+
+      function updateCartQuantity(productId, quantity) {
+        const item = cart.find((item) => item.id === productId);
+        if (item) {
+          if (quantity <= 0) {
+            removeFromCart(productId);
+          } else {
+            item.quantity = quantity;
+            updateCartCount();
+            saveCart();
+            loadCartItems();
+          }
+        }
+      }
+
+      function removeFromCart(productId) {
+        cart = cart.filter((item) => item.id !== productId);
+        updateCartCount();
+        saveCart();
+        loadCartItems();
+      }
+
+      function updateCartCount() {
+        const count = cart.reduce((total, item) => total + item.quantity, 0);
+        document.getElementById("cartCount").textContent = count;
+      }
+
+      function saveCart() {
+        localStorage.setItem("shopCart", JSON.stringify(cart));
+      }
+
+      function proceedToCheckout() {
+        if (cart.length === 0) {
+          showNotification("Your cart is empty!", "warning");
+          return;
+        }
+
+        new bootstrap.Modal(document.getElementById("cartModal")).hide();
+        new bootstrap.Modal(document.getElementById("checkoutModal")).show();
+      }
+
+      function placeOrder() {
+        const form = document.getElementById("checkoutForm");
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        const orderData = {
+          id: Date.now(),
+          customer: {
+            name: document.getElementById("customerName").value,
+            phone: document.getElementById("customerPhone").value,
+            email: document.getElementById("customerEmail").value,
+            address: document.getElementById("customerAddress").value,
+          },
+          items: [...cart],
+          payment: {
+            method: document.getElementById("paymentMethod").value,
+            proof:
+              document.getElementById("paymentProof").files[0]?.name ||
+              "No file uploaded",
+          },
+          notes: document.getElementById("orderNotes").value,
+          total: cart.reduce(
+            (total, item) => total + item.price * item.quantity,
+            0
+          ),
+          status: "pending",
+          date: new Date().toLocaleDateString(),
+        };
+
+        orders.push(orderData);
+        localStorage.setItem("shopOrders", JSON.stringify(orders));
+
+        // Clear cart
+        cart = [];
+        updateCartCount();
+        saveCart();
+
+        // Reset form
+        form.reset();
+
+        new bootstrap.Modal(document.getElementById("checkoutModal")).hide();
+        showNotification(
+          "Order placed successfully! We will contact you soon.",
+          "success"
+        );
+      }
+
+      function searchProducts() {
+        const searchTerm = document
+          .getElementById("productSearch")
+          .value.toLowerCase();
+        const filteredProducts = products.filter(
+          (product) =>
+            product.name.toLowerCase().includes(searchTerm) ||
+            product.description.toLowerCase().includes(searchTerm)
+        );
+
+        const grid = document.getElementById("productsGrid");
+        grid.innerHTML = "";
+
+        filteredProducts.forEach((product) => {
+          const productCard = createProductCard(product);
+          grid.appendChild(productCard);
+        });
+      }
+
+      function loadMoreProducts() {
+        currentPage++;
+        loadProducts();
+      }
+
+      function showProfile() {
+        if (currentUser) {
+          document.getElementById("profileName").value = currentUser.name;
+          document.getElementById("profileEmail").value = currentUser.email;
+          document.getElementById("profilePhone").value = currentUser.phone;
+          loadSavedAddresses();
+          new bootstrap.Modal(document.getElementById("profileModal")).show();
+        }
+      }
+
+      function loadSavedAddresses() {
+        const container = document.getElementById("savedAddresses");
+        if (currentUser.addresses && currentUser.addresses.length > 0) {
+          container.innerHTML = currentUser.addresses
+            .map(
+              (addr, index) => `
+                 <div class="border p-2 mb-2 rounded">
+                   <div class="d-flex justify-content-between">
+                     <div>
+                       <strong>${addr.name}</strong><br>
+                       <small>${addr.address}</small>
+                     </div>
+                     <button class="btn btn-sm btn-outline-danger" onclick="removeAddress(${index})">Remove</button>
+                   </div>
+                 </div>
+               `
+            )
+            .join("");
+        } else {
+          container.innerHTML = '<p class="text-muted">No saved addresses</p>';
+        }
+      }
+
+      function addNewAddress() {
+        const name = prompt("Address name (e.g., Home, Office):");
+        const address = prompt("Full address:");
+        if (name && address) {
+          if (!currentUser.addresses) currentUser.addresses = [];
+          currentUser.addresses.push({ name, address });
+          localStorage.setItem("currentUser", JSON.stringify(currentUser));
+          localStorage.setItem("shopUsers", JSON.stringify(users));
+          loadSavedAddresses();
+          showNotification("Address added!", "success");
+        }
+      }
+
+      function removeAddress(index) {
+        if (confirm("Remove this address?")) {
+          currentUser.addresses.splice(index, 1);
+          localStorage.setItem("currentUser", JSON.stringify(currentUser));
+          localStorage.setItem("shopUsers", JSON.stringify(users));
+          loadSavedAddresses();
+          showNotification("Address removed!", "success");
+        }
+      }
+
+      function saveProfile() {
+        const name = document.getElementById("profileName").value;
+        const email = document.getElementById("profileEmail").value;
+        const phone = document.getElementById("profilePhone").value;
+
+        currentUser.name = name;
+        currentUser.email = email;
+        currentUser.phone = phone;
+
+        // Update in users array
+        const userIndex = users.findIndex((u) => u.id === currentUser.id);
+        if (userIndex !== -1) {
+          users[userIndex] = currentUser;
+        }
+
+        localStorage.setItem("currentUser", JSON.stringify(currentUser));
+        localStorage.setItem("shopUsers", JSON.stringify(users));
+
+        checkAuthStatus();
+        new bootstrap.Modal(document.getElementById("profileModal")).hide();
+        showNotification("Profile updated!", "success");
+      }
+
+      function showNotification(message, type = "info") {
+        const notification = document.createElement("div");
+        notification.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+        notification.style.cssText =
+          "top: 20px; right: 20px; z-index: 9999; min-width: 300px;";
+        notification.innerHTML = `
+         ${message}
+         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+       `;
+
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+          if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+          }
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>

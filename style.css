@@ -670,3 +670,226 @@ iconify-icon.quote {
 .rate {
   color: var(--primary-color);
 }
+
+/*--------------------------------------------------------------
+  Shop Section Styles
+--------------------------------------------------------------*/
+
+/* Shop Section */
+#shop {
+  background-color: var(--light-color);
+}
+
+/* Product Cards */
+#shop .card {
+  transition: all 0.3s ease-in-out;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#shop .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+#shop .card-img-top {
+  transition: all 0.3s ease-in-out;
+}
+
+#shop .card:hover .card-img-top {
+  transform: scale(1.05);
+}
+
+/* Category Buttons */
+.category-btn {
+  transition: all 0.3s ease-in-out;
+  border-radius: 20px;
+  padding: 8px 20px;
+  font-weight: 500;
+}
+
+.category-btn.active {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+.category-btn:hover:not(.active) {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+/* Cart Modal */
+#cartModal .modal-content {
+  border-radius: 10px;
+}
+
+#cartModal .modal-header {
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 10px 10px 0 0;
+}
+
+#cartModal .btn-close {
+  filter: invert(1);
+}
+
+/* Checkout Modal */
+#checkoutModal .modal-content {
+  border-radius: 10px;
+}
+
+#checkoutModal .alert-info {
+  background-color: #e3f2fd;
+  border-color: #bbdefb;
+  color: #1565c0;
+}
+
+/* Admin Panel */
+#adminModal .modal-content {
+  border-radius: 10px;
+}
+
+#adminModal .nav-tabs .nav-link {
+  border-radius: 5px 5px 0 0;
+  font-weight: 500;
+}
+
+#adminModal .nav-tabs .nav-link.active {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+#adminModal .table th {
+  background-color: var(--bs-gray-100);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  letter-spacing: 0.5px;
+}
+
+/* Product Search */
+#productSearch {
+  border-radius: 25px;
+  padding: 10px 20px;
+  border: 2px solid var(--bs-gray-300);
+  transition: all 0.3s ease-in-out;
+}
+
+#productSearch:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(214, 37, 31, 0.25);
+}
+
+/* Cart Count Badge */
+#cartCount {
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 50%;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  min-width: 20px;
+  text-align: center;
+  display: inline-block;
+}
+
+/* Notification Styles */
+.alert {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Form Controls */
+#shop .form-control,
+#shop .form-select {
+  border-radius: 5px;
+  border: 2px solid var(--bs-gray-300);
+  transition: all 0.3s ease-in-out;
+}
+
+#shop .form-control:focus,
+#shop .form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(214, 37, 31, 0.25);
+}
+
+/* Button Styles */
+#shop .btn {
+  border-radius: 5px;
+  font-weight: 500;
+  transition: all 0.3s ease-in-out;
+}
+
+#shop .btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+#shop .btn-primary:hover {
+  background-color: #b91c1c;
+  border-color: #b91c1c;
+  transform: translateY(-2px);
+}
+
+#shop .btn-outline-primary {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+#shop .btn-outline-primary:hover {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+/* Badge Styles */
+#shop .badge {
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  #shop .category-btn {
+    font-size: 0.875rem;
+    padding: 6px 15px;
+  }
+
+  #shop .card-body {
+    padding: 1rem;
+  }
+
+  #shop .btn-sm {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+  }
+
+  #adminModal .modal-dialog {
+    margin: 0.5rem;
+  }
+
+  #adminModal .table-responsive {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 576px) {
+  #shop .d-flex.gap-2 {
+    flex-direction: column;
+    gap: 0.5rem !important;
+  }
+
+  #shop .category-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  #shop .col-md-6.text-end {
+    text-align: left !important;
+    margin-top: 1rem;
+  }
+}

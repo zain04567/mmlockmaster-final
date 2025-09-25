@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Admin Panel - MM Lockmaster</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="author" content="MM Lockmaster" />
+    <meta name="keywords" content="Lockmaster admin, locksmith admin panel" />
+    <meta name="description" content="MM Lockmaster Admin Panel" />
+    <link rel="icon" href="favicon.png" type="image/x-icon" />
+
+    <!--Bootstrap -->
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/vendor.css" />
+    <link rel="stylesheet" type="text/css" href="style.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Admin Login Modal -->
+    <div
+      class="modal fade"
+      id="adminLoginModal"
+      tabindex="-1"
+      aria-labelledby="adminLoginModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title" id="adminLoginModalLabel">Admin Login</h5>
+          </div>
+          <div class="modal-body">
+            <form id="adminLoginForm">
+              <div class="mb-3">
+                <label for="adminUsername" class="form-label">Username *</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="adminUsername"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="adminPassword" class="form-label">Password *</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="adminPassword"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+      <nav class="header-top">
+        <div class="container">
+          <div class="d-flex justify-content-between align-items-center py-3">
+            <a class="navbar-brand" href="index.html">
+              <img
+                src="images/main-logo.png"
+                class="logo img-fluid"
+                alt="MM Lockmaster Logo"
+              />
+            </a>
+            <div class="d-flex align-items-center">
+              <span class="text-muted me-3">Admin Panel</span>
+              <button class="btn btn-outline-danger btn-sm" onclick="logout()">
+                Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Admin Dashboard -->
+      <section id="adminDashboard" class="padding-small">
+        <div class="container">
+          <div class="row">
+            <div class="col-12">
+              <h2 class="mb-4">Admin Dashboard</h2>
+
+              <!-- Stats Cards -->
+              <div class="row mb-4">
+                <div class="col-md-3">
+                  <div class="card bg-primary text-white">
+                    <div class="card-body">
+                      <h5 class="card-title">Total Orders</h5>
+                      <h3 id="totalOrders">0</h3>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="card bg-success text-white">
+                    <div class="card-body">
+                      <h5 class="card-title">Completed</h5>
+                      <h3 id="completedOrders">0</h3>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="card bg-warning text-white">
+                    <div class="card-body">
+                      <h5 class="card-title">Pending</h5>
+                      <h3 id="pendingOrders">0</h3>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="card bg-info text-white">
+                    <div class="card-body">
+                      <h5 class="card-title">Total Revenue</h5>
+                      <h3 id="totalRevenue">Rs. 0</h3>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Admin Tabs -->
+              <ul class="nav nav-tabs" id="adminTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link active"
+                    id="orders-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#orders"
+                    type="button"
+                    role="tab"
+                  >
+                    Orders
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link"
+                    id="products-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#products"
+                    type="button"
+                    role="tab"
+                  >
+                    Products
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link"
+                    id="customers-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#customers"
+                    type="button"
+                    role="tab"
+                  >
+                    Customers
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link"
+                    id="add-product-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#add-product"
+                    type="button"
+                    role="tab"
+                  >
+                    Add Product
+                  </button>
+                </li>
+              </ul>
+
+              <div class="tab-content" id="adminTabContent">
+                <!-- Orders Tab -->
+                <div
+                  class="tab-pane fade show active"
+                  id="orders"
+                  role="tabpanel"
+                >
+                  <div class="table-responsive mt-3">
+                    <table class="table table-striped">
+                      <thead>
+                        <tr>
+                          <th>Order ID</th>
+                          <th>Customer</th>
+                          <th>Contact</th>
+                          <th>Address</th>
+                          <th>Items</th>
+                          <th>Total</th>
+                          <th>Status</th>
+                          <th>Date</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="ordersTable">
+                        <!-- Orders will be loaded here -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Products Tab -->
+                <div class="tab-pane fade" id="products" role="tabpanel">
+                  <div class="table-responsive mt-3">
+                    <table class="table table-striped">
+                      <thead>
+                        <tr>
+                          <th>Product</th>
+                          <th>Price</th>
+                          <th>Category</th>
+                          <th>Stock</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="productsTable">
+                        <!-- Products will be loaded here -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Customers Tab -->
+                <div class="tab-pane fade" id="customers" role="tabpanel">
+                  <div class="table-responsive mt-3">
+                    <table class="table table-striped">
+                      <thead>
+                        <tr>
+                          <th>Name</th>
+                          <th>Email</th>
+                          <th>Phone</th>
+                          <th>Addresses</th>
+                          <th>Orders</th>
+                          <th>Joined</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="customersTable">
+                        <!-- Customers will be loaded here -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Add Product Tab -->
+                <div class="tab-pane fade" id="add-product" role="tabpanel">
+                  <div class="mt-3">
+                    <form id="addProductForm">
+                      <div class="row">
+                        <div class="col-md-6">
+                          <div class="mb-3">
+                            <label for="productName" class="form-label"
+                              >Product Name *</label
+                            >
+                            <input
+                              type="text"
+                              class="form-control"
+                              id="productName"
+                              required
+                            />
+                          </div>
+                          <div class="mb-3">
+                            <label for="productPrice" class="form-label"
+                              >Price (Rs.) *</label
+                            >
+                            <input
+                              type="number"
+                              class="form-control"
+                              id="productPrice"
+                              required
+                            />
+                          </div>
+                          <div class="mb-3">
+                            <label for="productCategory" class="form-label"
+                              >Category *</label
+                            >
+                            <select
+                              class="form-control"
+                              id="productCategory"
+                              required
+                            >
+                              <option value="keys">
+                                Keys & Key Programming
+                              </option>
+                              <option value="locks">Locks & Security</option>
+                              <option value="tools">Tools & Equipment</option>
+                              <option value="services">Services</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="mb-3">
+                            <label for="productDescription" class="form-label"
+                              >Description</label
+                            >
+                            <textarea
+                              class="form-control"
+                              id="productDescription"
+                              rows="3"
+                            ></textarea>
+                          </div>
+                          <div class="mb-3">
+                            <label for="productImage" class="form-label"
+                              >Product Image</label
+                            >
+                            <input
+                              type="file"
+                              class="form-control"
+                              id="productImage"
+                              accept="image/*"
+                            />
+                          </div>
+                          <div class="mb-3">
+                            <label for="productStock" class="form-label"
+                              >Stock Quantity</label
+                            >
+                            <input
+                              type="number"
+                              class="form-control"
+                              id="productStock"
+                              value="1"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                      <button type="submit" class="btn btn-primary">
+                        Add Product
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/jquery-1.11.0.min.js"></script>
+    <script type="text/javascript" src="js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="js/plugins.js"></script>
+    <script type="text/javascript" src="js/script.js"></script>
+
+    <!-- Admin JavaScript -->
+    <script>
+      // Admin authentication
+      const ADMIN_USERNAME = "admin";
+      const ADMIN_PASSWORD = "lockmaster2024";
+
+      let isAdminLoggedIn = localStorage.getItem("adminLoggedIn") === "true";
+      let orders = JSON.parse(localStorage.getItem("shopOrders")) || [];
+      let products = JSON.parse(localStorage.getItem("shopProducts")) || [];
+      let users = JSON.parse(localStorage.getItem("shopUsers")) || [];
+
+      // Initialize admin panel
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!isAdminLoggedIn) {
+          showAdminLogin();
+        } else {
+          loadAdminData();
+        }
+      });
+
+      function showAdminLogin() {
+        new bootstrap.Modal(document.getElementById("adminLoginModal")).show();
+      }
+
+      // Admin login form handler
+      document
+        .getElementById("adminLoginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const username = document.getElementById("adminUsername").value;
+          const password = document.getElementById("adminPassword").value;
+
+          if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+            isAdminLoggedIn = true;
+            localStorage.setItem("adminLoggedIn", "true");
+            bootstrap.Modal.getInstance(
+              document.getElementById("adminLoginModal")
+            ).hide();
+            loadAdminData();
+            showNotification("Admin login successful!", "success");
+          } else {
+            showNotification("Invalid admin credentials!", "error");
+          }
+        });
+
+      function logout() {
+        isAdminLoggedIn = false;
+        localStorage.removeItem("adminLoggedIn");
+        showAdminLogin();
+      }
+
+      function loadAdminData() {
+        loadOrdersTable();
+        loadProductsTable();
+        loadCustomersTable();
+        updateStats();
+      }
+
+      function loadOrdersTable() {
+        const tbody = document.getElementById("ordersTable");
+        tbody.innerHTML = orders
+          .map(
+            (order) => `
+        <tr>
+          <td>#${order.id}</td>
+          <td>
+            <strong>${order.customer.name}</strong><br>
+            <small class="text-muted">${order.customer.email}</small>
+          </td>
+          <td>${order.customer.phone}</td>
+          <td>
+            <small>${order.customer.address}</small>
+          </td>
+          <td>
+            <small>${order.items
+              .map((item) => `${item.name} x${item.quantity}`)
+              .join("<br>")}</small>
+          </td>
+          <td>Rs. ${order.total.toLocaleString()}</td>
+          <td>
+            <select class="form-select form-select-sm" onchange="updateOrderStatus(${
+              order.id
+            }, this.value)">
+              <option value="pending" ${
+                order.status === "pending" ? "selected" : ""
+              }>Pending</option>
+              <option value="confirmed" ${
+                order.status === "confirmed" ? "selected" : ""
+              }>Confirmed</option>
+              <option value="processing" ${
+                order.status === "processing" ? "selected" : ""
+              }>Processing</option>
+              <option value="completed" ${
+                order.status === "completed" ? "selected" : ""
+              }>Completed</option>
+              <option value="cancelled" ${
+                order.status === "cancelled" ? "selected" : ""
+              }>Cancelled</option>
+            </select>
+          </td>
+          <td>${order.date}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary" onclick="viewOrderDetails(${
+              order.id
+            })">View</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteOrder(${
+              order.id
+            })">Delete</button>
+          </td>
+        </tr>
+      `
+          )
+          .join("");
+      }
+
+      function loadProductsTable() {
+        const tbody = document.getElementById("productsTable");
+        tbody.innerHTML = products
+          .map(
+            (product) => `
+        <tr>
+          <td>
+            <div class="d-flex align-items-center">
+              <img src="${product.image}" alt="${
+              product.name
+            }" class="me-2" style="width: 40px; height: 40px; object-fit: cover;">
+              <div>
+                <div class="fw-bold">${product.name}</div>
+                <small class="text-muted">${product.description}</small>
+              </div>
+            </div>
+          </td>
+          <td>Rs. ${product.price.toLocaleString()}</td>
+          <td><span class="badge bg-secondary">${product.category}</span></td>
+          <td>${product.stock}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary" onclick="editProduct(${
+              product.id
+            })">Edit</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteProduct(${
+              product.id
+            })">Delete</button>
+          </td>
+        </tr>
+      `
+          )
+          .join("");
+      }
+
+      function loadCustomersTable() {
+        const tbody = document.getElementById("customersTable");
+        tbody.innerHTML = users
+          .map((user) => {
+            const userOrders = orders.filter(
+              (order) => order.customer.email === user.email
+            );
+            return `
+          <tr>
+            <td><strong>${user.name}</strong></td>
+            <td>${user.email}</td>
+            <td>${user.phone}</td>
+            <td>
+              <small>${
+                user.addresses ? user.addresses.length : 0
+              } saved addresses</small>
+            </td>
+            <td>${userOrders.length} orders</td>
+            <td>${new Date(user.createdAt).toLocaleDateString()}</td>
+            <td>
+              <button class="btn btn-sm btn-outline-primary" onclick="viewCustomerDetails(${
+                user.id
+              })">View</button>
+            </td>
+          </tr>
+        `;
+          })
+          .join("");
+      }
+
+      function updateStats() {
+        const totalOrders = orders.length;
+        const completedOrders = orders.filter(
+          (o) => o.status === "completed"
+        ).length;
+        const pendingOrders = orders.filter(
+          (o) => o.status === "pending"
+        ).length;
+        const totalRevenue = orders.reduce(
+          (total, order) => total + order.total,
+          0
+        );
+
+        document.getElementById("totalOrders").textContent = totalOrders;
+        document.getElementById("completedOrders").textContent =
+          completedOrders;
+        document.getElementById("pendingOrders").textContent = pendingOrders;
+        document.getElementById(
+          "totalRevenue"
+        ).textContent = `Rs. ${totalRevenue.toLocaleString()}`;
+      }
+
+      function updateOrderStatus(orderId, status) {
+        const order = orders.find((o) => o.id === orderId);
+        if (order) {
+          order.status = status;
+          localStorage.setItem("shopOrders", JSON.stringify(orders));
+          loadOrdersTable();
+          updateStats();
+          showNotification("Order status updated!", "success");
+        }
+      }
+
+      function deleteOrder(orderId) {
+        if (confirm("Are you sure you want to delete this order?")) {
+          orders = orders.filter((o) => o.id !== orderId);
+          localStorage.setItem("shopOrders", JSON.stringify(orders));
+          loadOrdersTable();
+          updateStats();
+          showNotification("Order deleted!", "success");
+        }
+      }
+
+      function viewOrderDetails(orderId) {
+        const order = orders.find((o) => o.id === orderId);
+        if (order) {
+          alert(
+            `Order Details:\n\nCustomer: ${order.customer.name}\nPhone: ${
+              order.customer.phone
+            }\nEmail: ${order.customer.email}\nAddress: ${
+              order.customer.address
+            }\nTotal: Rs. ${order.total.toLocaleString()}\nStatus: ${
+              order.status
+            }\n\nItems:\n${order.items
+              .map((item) => `- ${item.name} x${item.quantity}`)
+              .join("\n")}`
+          );
+        }
+      }
+
+      function viewCustomerDetails(userId) {
+        const user = users.find((u) => u.id === userId);
+        if (user) {
+          const userOrders = orders.filter(
+            (order) => order.customer.email === user.email
+          );
+          alert(
+            `Customer Details:\n\nName: ${user.name}\nEmail: ${
+              user.email
+            }\nPhone: ${user.phone}\nAddresses: ${
+              user.addresses ? user.addresses.length : 0
+            }\nTotal Orders: ${userOrders.length}\nJoined: ${new Date(
+              user.createdAt
+            ).toLocaleDateString()}`
+          );
+        }
+      }
+
+      function deleteProduct(productId) {
+        if (confirm("Are you sure you want to delete this product?")) {
+          products = products.filter((p) => p.id !== productId);
+          localStorage.setItem("shopProducts", JSON.stringify(products));
+          loadProductsTable();
+          showNotification("Product deleted!", "success");
+        }
+      }
+
+      // Add product form handler
+      document
+        .getElementById("addProductForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const newProduct = {
+            id: Date.now(),
+            name: document.getElementById("productName").value,
+            price: parseInt(document.getElementById("productPrice").value),
+            category: document.getElementById("productCategory").value,
+            description: document.getElementById("productDescription").value,
+            image: document.getElementById("productImage").files[0]
+              ? URL.createObjectURL(
+                  document.getElementById("productImage").files[0]
+                )
+              : "images/services1.jpg",
+            stock: parseInt(document.getElementById("productStock").value),
+          };
+
+          products.push(newProduct);
+          localStorage.setItem("shopProducts", JSON.stringify(products));
+          form.reset();
+          loadProductsTable();
+          showNotification("Product added successfully!", "success");
+        });
+
+      function showNotification(message, type = "info") {
+        const notification = document.createElement("div");
+        notification.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+        notification.style.cssText =
+          "top: 20px; right: 20px; z-index: 9999; min-width: 300px;";
+        notification.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      `;
+
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+          if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+          }
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>
+
+
